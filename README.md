@@ -24,7 +24,6 @@ MultiClassification/
 
 Experiments with eight pre-trained transformer models that classify Arabic text as **negative**, **neutral** or **positive**.
 
-> **Credit:** the training and evaluation code is by [Dr. Hamed Alshammari](https://github.com/Dr-Hamed-Alshammari/MultiClassification). My work here covers the experiments: model comparison, learning-rate tuning and evaluation on a second dataset. Published with his permission.
 
 ## Results
 
