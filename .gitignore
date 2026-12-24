@@ -1,0 +1,9 @@
+venv/
+venv313/
+__pycache__/
+.idea/
+final_model*/
+saved_model/
+sentiment_checkpoints*/
+*.pt
+*.log

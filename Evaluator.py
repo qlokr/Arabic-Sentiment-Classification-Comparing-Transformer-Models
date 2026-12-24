@@ -234,9 +234,26 @@ def run_evaluation():
     logging.getLogger(__name__).info(f"Final evaluation metrics: {metrics}")
     logging.getLogger(__name__).info("EVALUATION RUN FINISHED")
 
-    # Example: inference on new, unlabeled texts
-    # labels, probs = evaluator.predict(["الخدمة ممتازة جدا", "المنتج سيء"], tokenizer)
-    # print(labels, probs)
+    
+    all=["الخدمة ممتازة جدا","positive", "المنتج سيء", "negative","مدري", "neutral", "الخدمة متوسطة", "neutral", "المنتج رائع", "positive", "الخدمة سيئة جدا", "negative"]
+    sen=[]
+    feature=[]
+    i=0 
+    while i < len(all):
+        if i % 2 == 0:        
+            sen.append(all[i])
+        else:
+            feature.append(all[i])
+        i += 1
+            
+    labels, probs = evaluator.predict(sen, tokenizer)
+    print(labels, probs)
+        
+     
+     # Example: 
+    labels, probs = evaluator.predict(sen, tokenizer)
+    print(labels, probs)
+    print(feature)
 
 
 if __name__ == '__main__':
