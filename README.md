@@ -19,6 +19,79 @@ MultiClassification/
 └── sample_dataset/          # Tiny example data to check that your setup works
 ```
 
+
+# Arabic Sentiment Classification: Comparing Transformer Models
+
+Experiments with eight pre-trained transformer models that classify Arabic text as **negative**, **neutral** or **positive**.
+
+> **Credit:** the training and evaluation code is by [Dr. Hamed Alshammari](https://github.com/Dr-Hamed-Alshammari/MultiClassification). My work here covers the experiments: model comparison, learning-rate tuning and evaluation on a second dataset. Published with his permission.
+
+## Results
+
+| Model | Learning rate | Test accuracy (240 texts) | Second set accuracy (1,500 texts) |
+|---|---|---|---|
+| **MARBERT** | 2e-5 | 91.3% | **92.1%** |
+| AraBERT v0.2 Twitter (large) | 1e-5 | **92.9%** | 84.2% |
+| AraBERT v0.2 Twitter (base) | 2e-5 | **92.9%** | 86.4% |
+| MARBERTv2 | 2e-5 | 90.4% | 85.7% |
+| AraELECTRA | 1e-5 | 90.8% | 80.8% |
+| CAMeLBERT-DA | 1e-5 | 88.8% | 68.1% |
+| Twitter XLM-RoBERTa | 2e-5 | 86.3% | not tested |
+| XLM-RoBERTa (starting point) | 3e-5 | 83.3% | not tested |
+
+Each row shows one selected run. Most runs used a maximum length of 128 and a batch size of 16, but some settings differed between models (for example, a maximum length of 64 for AraBERT large and CAMeLBERT-DA).
+
+### What I learned
+
+- Models pre-trained on Arabic did better than the multilingual ones on this data.
+- A high score on the small test set did not guarantee a high score on new data. The two AraBERT models led on the test set, but MARBERT was the best on the second set.
+- Scores depend on the run. MARBERT ranged from 81.5% to 92.1% on the second set across learning rates and runs, so small differences between models should be read with care.
+
+## Data
+
+| Set | Texts | Balance |
+|---|---|---|
+| Training | 1,920 | 640 per class |
+| Validation | 240 | 80 per class |
+| Test | 240 | 80 per class |
+| Second set | 1,500 | 500 per class |
+
+No text appears in both the training set and either evaluation set. The data is not included in this repository.
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+python main.py        # train, validate and test
+python Evaluator.py   # evaluate a saved model
+```
+
+Install PyTorch first from <https://pytorch.org/get-started/locally/>. Put `Training.csv`, `Validation.csv` and `Testing.csv` in the `Dataset/` folder, each with the columns `text` and `label`.
+
+Settings in `config.json` for the MARBERT run:
+
+```json
+"model_name": "UBC-NLP/MARBERT",
+"learning_rate": 2e-5,
+"max_length": 128,
+"batch_size": 16,
+"epochs": 10,
+"patience": 5,
+"root_folder": "Dataset"
+```
+
+## Limitations
+
+- The training set and test set are small.
+- Several models and learning rates were compared using the same evaluation sets, so the best scores may be slightly optimistic.
+
+## Author of the experiments
+
+**Anas Alhassan**, Software Engineering student at Jouf University
+
+
+
+
 ## 1. Setup
 
 1. Install Python 3.10 or newer.
